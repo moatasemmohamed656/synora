@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:synora/core/app_style.dart';
 import 'package:synora/core/appcolors.dart';
 import 'package:synora/screens/home_screen.dart';
-import 'package:synora/widgets/app_bottom_nav.dart';
 // Root shell: keeps the three tabs alive and shows the bottom navigation bar.
 
 class HomeShell extends StatefulWidget {
@@ -27,9 +26,37 @@ class _HomeShellState extends State<HomeShell> {
           const _PlaceholderTab(title: 'Settings'),
         ],
       ),
-      bottomNavigationBar: AppBottomNav(
-        currentIndex: _index,
-        onTap: (i) => setState(() => _index = i),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        backgroundColor: AppColors.navBar,
+        indicatorColor: AppColors.primary.withValues(alpha: 0.16),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined, color: AppColors.textMuted),
+            selectedIcon: Icon(Icons.home_rounded, color: AppColors.primary),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(
+              Icons.notifications_outlined,
+              color: AppColors.textMuted,
+            ),
+            selectedIcon: Icon(
+              Icons.notifications_rounded,
+              color: AppColors.primary,
+            ),
+            label: 'Alerts',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined, color: AppColors.textMuted),
+            selectedIcon: Icon(
+              Icons.settings_rounded,
+              color: AppColors.primary,
+            ),
+            label: 'Settings',
+          ),
+        ],
       ),
     );
   }

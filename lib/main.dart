@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:synora/core/appcolors.dart';
-import 'package:synora/screens/home_shell.dart';
+import 'package:synora/core/auth_gate.dart';
+import 'package:synora/firebase_options.dart';
+import 'package:synora/core/theme/app_theme.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const SynoraApp());
 }
 
@@ -12,10 +16,10 @@ class SynoraApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       title: 'Synora',
-      theme: ThemeData(scaffoldBackgroundColor: AppColors.background),
-      home: const HomeShell(),
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.dark(),
+      home: const AuthGate(),
     );
   }
 }

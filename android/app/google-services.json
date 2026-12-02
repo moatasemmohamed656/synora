@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "792675662492",
+    "firebase_url": "https://synora-6faa8-default-rtdb.firebaseio.com",
+    "project_id": "synora-6faa8",
+    "storage_bucket": "synora-6faa8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:792675662492:android:71006143f0220ba584cb59",
+        "android_client_info": {
+          "package_name": "com.example.synora"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBD87GRhP_Bzh4aTpmbukVlFAtdKveuImk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
