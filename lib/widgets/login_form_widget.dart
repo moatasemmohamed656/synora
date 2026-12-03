@@ -3,7 +3,7 @@ import 'package:synora/core/app_style.dart';
 import 'package:synora/core/appcolors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:synora/services/auth_service.dart';
-// Login form card: validation, loading and error states, wired to Firebase Auth.
+
 
 class LoginFormCard extends StatefulWidget {
   const LoginFormCard({super.key});
@@ -176,10 +176,7 @@ class _LoginFormCardState extends State<LoginFormCard> {
         filled: true,
         fillColor: AppColors.surfaceHigh,
         suffixIcon: suffix,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: border,
         enabledBorder: border,
         focusedBorder: border.copyWith(
