@@ -1,0 +1,15 @@
+{
+  "sensors": {
+    "temperature": 40,
+    "humidity": 50
+  },
+  "commands": {
+    "fan": "ON"
+  },
+  "settings": {
+    "fanThresholdC": 36
+  },
+  "status": {
+    "lastSeen": 1765000000
+  }
+}

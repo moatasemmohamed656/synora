@@ -2,14 +2,25 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
-// Light level hero: bulb icon, lux reading, and room status. UI only.
 
-
+// Light level hero: bulb icon, lux reading, and room status.
 class LightHeroCard extends StatelessWidget {
-  const LightHeroCard({super.key});
+  const LightHeroCard({super.key, this.lux, this.thresholdLux});
+
+  final double? lux;
+  final double? thresholdLux;
 
   @override
   Widget build(BuildContext context) {
+    final String message;
+    if (lux == null || thresholdLux == null) {
+      message = 'Waiting for sensor';
+    } else if (lux! < thresholdLux!) {
+      message = 'Room is dark · LED on';
+    } else {
+      message = 'Room is bright enough · LED off';
+    }
+
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
       decoration: BoxDecoration(
@@ -43,7 +54,7 @@ class LightHeroCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '420',
+                lux == null ? '--' : lux!.round().toString(),
                 style: AppTextStyles.cardValue.copyWith(fontSize: 44),
               ),
               const SizedBox(width: 6),
@@ -58,7 +69,7 @@ class LightHeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Room is bright enough · LED off',
+            message,
             style: AppTextStyles.body.copyWith(color: AppColors.textMuted),
           ),
         ],

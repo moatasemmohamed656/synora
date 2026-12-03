@@ -1,0 +1,18 @@
+{
+  "devices": {
+    "lighting": {
+      "sensors": {
+        "lightLevel": 300
+      },
+      "commands": {
+        "led": "AUTO"
+      },
+      "settings": {
+        "lightThresholdLux": 400
+      },
+      "status": {
+        "lastSeen": 1765000000
+      }
+    }
+  }
+}
