@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:synora/core/appcolors.dart';
-import 'package:synora/core/app_style.dart';
+import 'package:synora/core/theme/appcolors.dart';
+import 'package:synora/core/theme/app_style.dart';
 
 // lib/widgets/module/module_alert_banner.dart
 // Tinted alert banner, used by Safety and Climate. UI only.

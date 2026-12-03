@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:synora/core/app_style.dart';
-import 'package:synora/core/appcolors.dart';
+import 'package:synora/core/theme/app_style.dart';
+import 'package:synora/core/theme/appcolors.dart';
 
 // Label on the left, −  value  + on the right. UI only.
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:synora/core/app_style.dart';
-import 'package:synora/core/appcolors.dart';
+import 'package:synora/core/theme/app_style.dart';
+import 'package:synora/core/theme/appcolors.dart';
 // lib/widgets/module_header.dart
 // Header for module screens: back button, title, and status line. UI only.
 

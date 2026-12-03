@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:synora/core/appcolors.dart';
+import 'package:synora/core/theme/appcolors.dart';
 // App-wide dark theme built from AppColors.
 
 class AppTheme {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:synora/core/app_style.dart';
-import 'package:synora/core/appcolors.dart';
+import 'package:synora/core/theme/app_style.dart';
+import 'package:synora/core/theme/appcolors.dart';
 
 // lib/widgets/module/status_tile.dart
 // Small tile showing a label and a status value (e.g. Flame: Clear). UI only.
