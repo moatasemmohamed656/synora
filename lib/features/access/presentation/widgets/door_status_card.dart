@@ -1,13 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
-// Door state card: door illustration, lock state, and sensor reading. UI only.
 
+// Door state card: lock state, distance sensor reading, and illustration.
 class DoorStatusCard extends StatelessWidget {
-  const DoorStatusCard({super.key});
+  const DoorStatusCard({super.key, this.lockState, this.distanceCm});
+
+  final String? lockState;
+  final double? distanceCm;
 
   @override
   Widget build(BuildContext context) {
+    final isLocked = lockState == 'LOCKED';
+    final color = isLocked ? AppColors.access : AppColors.primary;
+
+    final String label;
+    if (lockState == null) {
+      label = 'Waiting for lock';
+    } else {
+      label = isLocked ? 'Locked' : 'Unlocked';
+    }
+
+    final String sensorText = distanceCm == null
+        ? 'Waiting for sensor'
+        : 'Sensor reads ${distanceCm!.round()} cm';
+
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
       decoration: BoxDecoration(
@@ -17,18 +34,18 @@ class DoorStatusCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const _DoorIllustration(),
+          _DoorIllustration(color: color),
           const SizedBox(height: 18),
           Text(
-            'Locked',
+            label,
             style: AppTextStyles.sectionTitle.copyWith(
               fontSize: 22,
-              color: AppColors.access,
+              color: color,
             ),
           ),
           const SizedBox(height: 6),
           Text(
-            'Door is closed · Sensor reads 4 cm',
+            sensorText,
             textAlign: TextAlign.center,
             style: AppTextStyles.body.copyWith(color: AppColors.textMuted),
           ),
@@ -39,7 +56,9 @@ class DoorStatusCard extends StatelessWidget {
 }
 
 class _DoorIllustration extends StatelessWidget {
-  const _DoorIllustration();
+  const _DoorIllustration({required this.color});
+
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +69,7 @@ class _DoorIllustration extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.access, width: 2.5),
+        border: Border.all(color: color, width: 2.5),
       ),
       child: Container(
         decoration: BoxDecoration(
@@ -63,10 +82,7 @@ class _DoorIllustration extends StatelessWidget {
           child: Container(
             width: 8,
             height: 8,
-            decoration: const BoxDecoration(
-              color: AppColors.access,
-              shape: BoxShape.circle,
-            ),
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
         ),
       ),

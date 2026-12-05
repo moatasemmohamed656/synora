@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
 import 'package:synora/features/home/presentation/screens/home_screen.dart';
+import 'package:synora/features/alerts/presentation/screen/alerts_screen.dart';
+import 'package:synora/features/settings/presentation/screen/settings_screen.dart';
 // Root shell: keeps the three tabs alive and shows the bottom navigation bar.
 
 class HomeShell extends StatefulWidget {
@@ -20,11 +22,7 @@ class _HomeShellState extends State<HomeShell> {
       backgroundColor: AppColors.background,
       body: IndexedStack(
         index: _index,
-        children: [
-          HomeScreen(),
-          const _PlaceholderTab(title: 'Alerts'),
-          const _PlaceholderTab(title: 'Settings'),
-        ],
+        children: [HomeScreen(), AlertsScreen(), SettingsScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,

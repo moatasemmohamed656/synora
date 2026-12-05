@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
-import 'package:synora/core/widgets/toggle_row.dart';
 
-// Auto-lock toggle and delay stepper. UI only.
-
+// Auto-lock switch and delay stepper. Writes to devices/access/settings.
 class AutoLockCard extends StatelessWidget {
-  const AutoLockCard({super.key});
+  const AutoLockCard({
+    super.key,
+    required this.enabled,
+    required this.delaySec,
+    required this.onEnabledChanged,
+    required this.onDelayChanged,
+  });
+
+  final bool enabled;
+  final int delaySec;
+  final ValueChanged<bool> onEnabledChanged;
+  final ValueChanged<int> onDelayChanged;
+
+  static const int _step = 5;
+  static const int _min = 5;
+  static const int _max = 60;
 
   @override
   Widget build(BuildContext context) {
@@ -19,56 +32,62 @@ class AutoLockCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          ToggleRow(
-            title: 'Auto-lock',
-            subtitle: 'Locks again after the door closes',
-            isOn: true,
-            activeColor: AppColors.access,
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Auto-lock',
+                      style: AppTextStyles.label.copyWith(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Locks again after the door closes',
+                      style: AppTextStyles.caption,
+                    ),
+                  ],
+                ),
+              ),
+              Switch(
+                value: enabled,
+                onChanged: onEnabledChanged,
+                activeColor: AppColors.access,
+              ),
+            ],
           ),
           const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(
-                child: Text('Delay', style: AppTextStyles.caption),
+              Expanded(child: Text('Delay', style: AppTextStyles.caption)),
+              IconButton(
+                icon: const Icon(Icons.remove, color: AppColors.textSecondary),
+                onPressed: delaySec > _min
+                    ? () => onDelayChanged(delaySec - _step)
+                    : null,
               ),
-              const _StepButton(label: '−'),
-              const SizedBox(width: 12),
               SizedBox(
                 width: 56,
                 child: Text(
-                  '10 s',
+                  '$delaySec s',
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sectionTitle.copyWith(fontSize: 16),
                 ),
               ),
-              const SizedBox(width: 12),
-              const _StepButton(label: '+'),
+              IconButton(
+                icon: const Icon(Icons.add, color: AppColors.textSecondary),
+                onPressed: delaySec < _max
+                    ? () => onDelayChanged(delaySec + _step)
+                    : null,
+              ),
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _StepButton extends StatelessWidget {
-  const _StepButton({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 32,
-      height: 32,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.surfaceHigh,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        label,
-        style: AppTextStyles.sectionTitle.copyWith(fontSize: 18),
       ),
     );
   }

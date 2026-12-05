@@ -1,12 +1,20 @@
-import 'buzzer_test_row.dart';
 import 'package:flutter/material.dart';
+import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
-import 'package:synora/core/widgets/toggle_row.dart';
+import 'package:synora/features/safety/presentation/widgets/buzzer_test_row.dart';
 
-// Ventilation switch and buzzer test in one card. UI only.
-
+// Ventilation auto switch and buzzer test. Writes to devices/safety.
 class VentilationCard extends StatelessWidget {
-  const VentilationCard({super.key});
+  const VentilationCard({
+    super.key,
+    required this.autoEnabled,
+    required this.onAutoChanged,
+    required this.onBuzzerTest,
+  });
+
+  final bool autoEnabled;
+  final ValueChanged<bool> onAutoChanged;
+  final VoidCallback onBuzzerTest;
 
   @override
   Widget build(BuildContext context) {
@@ -17,18 +25,41 @@ class VentilationCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.border),
       ),
-      child: const Column(
+      child: Column(
         children: [
-          ToggleRow(
-            title: 'Ventilation fan',
-            subtitle: 'Starts automatically on gas alert',
-            isOn: true,
-            activeColor: AppColors.critical,
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Ventilation fan',
+                      style: AppTextStyles.label.copyWith(
+                        color: AppColors.text,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Starts automatically on gas alert',
+                      style: AppTextStyles.caption,
+                    ),
+                  ],
+                ),
+              ),
+              Switch(
+                value: autoEnabled,
+                onChanged: onAutoChanged,
+                activeColor: AppColors.critical,
+              ),
+            ],
           ),
-          SizedBox(height: 16),
-          Divider(height: 1, color: AppColors.divider),
-          SizedBox(height: 16),
-          BuzzerTestRow(),
+          const SizedBox(height: 16),
+          const Divider(height: 1, color: AppColors.divider),
+          const SizedBox(height: 16),
+          BuzzerTestRow(onTest: onBuzzerTest),
         ],
       ),
     );

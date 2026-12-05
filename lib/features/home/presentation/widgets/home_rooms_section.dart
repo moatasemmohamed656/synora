@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
+import 'package:synora/features/home/data/model/home_summary.dart';
 import 'package:synora/features/home/presentation/widgets/module_card.dart';
 import 'package:synora/features/access/presentation/screens/access_screen.dart';
 import 'package:synora/features/motion/presentation/screens/motion_screen.dart';
@@ -10,10 +11,21 @@ import 'package:synora/features/lighting/presentation/screens/lighting_screen.da
 import 'package:synora/features/home/presentation/widgets/home_add_module_card_widget.dart';
 
 class RoomsSection extends StatelessWidget {
-  const RoomsSection({super.key});
+  const RoomsSection({super.key, this.summary});
+
+  final HomeSummary? summary;
+
+  static const _waiting = ModuleSummary(
+    value: '--',
+    subtitle: 'Connecting…',
+    online: false,
+    alert: false,
+  );
 
   @override
   Widget build(BuildContext context) {
+    final s = summary;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -21,11 +33,10 @@ class RoomsSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text('Rooms', style: AppTextStyles.sectionTitle),
-            Text('Updated just now', style: AppTextStyles.caption),
+            Text('Live', style: AppTextStyles.caption),
           ],
         ),
         const SizedBox(height: 12),
-
         GridView.count(
           crossAxisCount: 2,
           crossAxisSpacing: 12,
@@ -34,67 +45,75 @@ class RoomsSection extends StatelessWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            ModuleCard(
+            _moduleCard(
+              context,
               name: 'Climate',
               icon: Icons.thermostat_outlined,
               accent: AppColors.climate,
-              value: '36.2°C',
-              subtitle: 'Fan on · above 35°',
-              subtitleColor: AppColors.critical,
-              statusColor: AppColors.success,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const ClimateScreen()),
-              ),
+              data: s?.climate ?? _waiting,
+              screen: const ClimateScreen(),
             ),
-            ModuleCard(
+            _moduleCard(
+              context,
               name: 'Lighting',
               icon: Icons.lightbulb_outline,
               accent: AppColors.lighting,
-              value: '420 lux',
-              subtitle: 'LED off · auto',
-              statusColor: AppColors.success,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const LightingScreen()),
-              ),
+              data: s?.lighting ?? _waiting,
+              screen: const LightingScreen(),
             ),
-            ModuleCard(
+            _moduleCard(
+              context,
               name: 'Motion',
               icon: Icons.sensors,
               accent: AppColors.motion,
-              value: 'Detected',
-              subtitle: '2 min ago · armed',
-              subtitleColor: AppColors.motion,
-              statusColor: AppColors.success,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const MotionScreen()),
-              ),
+              data: s?.motion ?? _waiting,
+              screen: const MotionScreen(),
             ),
-            ModuleCard(
+            _moduleCard(
+              context,
               name: 'Safety',
               icon: Icons.local_fire_department_outlined,
               accent: AppColors.safety,
-              value: 'Gas 1230',
-              subtitle: 'Flame clear',
-              statusColor: AppColors.critical,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const SafetyScreen()),
-              ),
+              data: s?.safety ?? _waiting,
+              screen: const SafetyScreen(),
             ),
-            ModuleCard(
+            _moduleCard(
+              context,
               name: 'Access',
               icon: Icons.lock_outline,
               accent: AppColors.access,
-              value: 'Locked',
-              subtitle: 'Auto-lock 10 s',
-              statusColor: AppColors.success,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const AccessScreen()),
-              ),
+              data: s?.access ?? _waiting,
+              screen: const AccessScreen(),
             ),
             const AddModuleCard(),
           ],
         ),
       ],
+    );
+  }
+
+  Widget _moduleCard(
+    BuildContext context, {
+    required String name,
+    required IconData icon,
+    required Color accent,
+    required ModuleSummary data,
+    required Widget screen,
+  }) {
+    return Hero(
+      tag: 'module-${name.toLowerCase()}',
+      child: ModuleCard(
+        name: name,
+        icon: icon,
+        accent: accent,
+        value: data.value,
+        subtitle: data.subtitle,
+        subtitleColor: data.alert ? AppColors.critical : AppColors.textMuted,
+        statusColor: data.online ? AppColors.success : AppColors.textDisabled,
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => screen)),
+      ),
     );
   }
 }

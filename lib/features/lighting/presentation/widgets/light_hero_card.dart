@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
 
-// Light level hero: bulb icon, lux reading, and room status.
+// Light level hero: bulb icon, animated lux reading, and room status.
 class LightHeroCard extends StatelessWidget {
   const LightHeroCard({super.key, this.lux, this.thresholdLux});
 
@@ -53,10 +53,20 @@ class LightHeroCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
-                lux == null ? '--' : lux!.round().toString(),
-                style: AppTextStyles.cardValue.copyWith(fontSize: 44),
-              ),
+              lux == null
+                  ? Text(
+                      '--',
+                      style: AppTextStyles.cardValue.copyWith(fontSize: 44),
+                    )
+                  : TweenAnimationBuilder<double>(
+                      tween: Tween<double>(begin: 0, end: lux!),
+                      duration: const Duration(milliseconds: 600),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, value, _) => Text(
+                        value.round().toString(),
+                        style: AppTextStyles.cardValue.copyWith(fontSize: 44),
+                      ),
+                    ),
               const SizedBox(width: 6),
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),

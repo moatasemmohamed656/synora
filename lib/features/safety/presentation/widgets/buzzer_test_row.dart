@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
 
-// Test buzzer row with a Test button. UI only.
-
+// Test buzzer row. Tapping Test writes commands/buzzerTest = true.
 class BuzzerTestRow extends StatelessWidget {
-  const BuzzerTestRow({super.key});
+  const BuzzerTestRow({super.key, this.onTest});
+
+  final VoidCallback? onTest;
 
   @override
   Widget build(BuildContext context) {
@@ -28,17 +29,20 @@ class BuzzerTestRow extends StatelessWidget {
             ],
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.critical),
-          ),
-          child: Text(
-            'Test',
-            style: AppTextStyles.label.copyWith(
-              color: AppColors.critical,
-              fontWeight: FontWeight.w600,
+        GestureDetector(
+          onTap: onTest,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.critical),
+            ),
+            child: Text(
+              'Test',
+              style: AppTextStyles.label.copyWith(
+                color: AppColors.critical,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),

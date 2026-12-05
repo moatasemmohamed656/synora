@@ -17,9 +17,12 @@ class LightingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => LightingCubit(repository: LightingRepository())..start(),
-      child: const _LightingView(),
+    return Hero(
+      tag: 'lighting',
+      child: BlocProvider(
+        create: (_) => LightingCubit(repository: LightingRepository())..start(),
+        child: const _LightingView(),
+      ),
     );
   }
 }

@@ -2,15 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
 
-// lib/screens/home/widgets/house_status_card.dart
-// House status card: online ring, title, subtitle, and active alert. UI only.
-// Uses AppColors and AppTextStyles only.
-
 class HouseStatusCard extends StatelessWidget {
-  const HouseStatusCard({super.key});
+  const HouseStatusCard({
+    super.key,
+    required this.onlineCount,
+    required this.totalCount,
+    required this.alertCount,
+  });
+
+  final int onlineCount;
+  final int totalCount;
+  final int alertCount;
 
   @override
   Widget build(BuildContext context) {
+    final hasAlert = alertCount > 0;
+    final color = hasAlert ? AppColors.critical : AppColors.success;
+    final fraction = totalCount == 0 ? 0.0 : onlineCount / totalCount;
+
+    final String title;
+    if (hasAlert) {
+      title = 'Attention needed';
+    } else if (onlineCount == totalCount) {
+      title = 'House is healthy';
+    } else {
+      title = 'Some modules are offline';
+    }
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -20,7 +38,6 @@ class HouseStatusCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Online ring
           SizedBox(
             width: 100,
             height: 100,
@@ -31,20 +48,18 @@ class HouseStatusCard extends StatelessWidget {
                   width: 96,
                   height: 96,
                   child: CircularProgressIndicator(
-                    value: 0.8,
+                    value: fraction,
                     strokeWidth: 8,
                     strokeCap: StrokeCap.round,
                     backgroundColor: AppColors.surfaceHigh,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      AppColors.success,
-                    ),
+                    valueColor: AlwaysStoppedAnimation<Color>(color),
                   ),
                 ),
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      '4/5',
+                      '$onlineCount/$totalCount',
                       style: AppTextStyles.sectionTitle.copyWith(fontSize: 18),
                     ),
                     Text(
@@ -57,23 +72,23 @@ class HouseStatusCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-
-          // Text
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('House is healthy', style: AppTextStyles.sectionTitle),
+                Text(title, style: AppTextStyles.sectionTitle),
                 const SizedBox(height: 6),
                 Text(
-                  'One module is offline. One alert needs attention.',
+                  'Modules online: $onlineCount of $totalCount',
                   style: AppTextStyles.body,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '1 active alert',
+                  hasAlert
+                      ? '$alertCount active alert${alertCount > 1 ? 's' : ''}'
+                      : 'No active alerts',
                   style: AppTextStyles.label.copyWith(
-                    color: AppColors.critical,
+                    color: hasAlert ? AppColors.critical : AppColors.textMuted,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

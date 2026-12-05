@@ -2,13 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:synora/core/theme/app_style.dart';
 import 'package:synora/core/theme/appcolors.dart';
 
-// Gas level card: raw ADC value (0 - 4095) and a gradient bar. UI only.
-
+// Gas level card: animated raw value (0 - 4095) and a gradient bar with a moving marker.
 class GasLevelCard extends StatelessWidget {
-  const GasLevelCard({super.key});
+  const GasLevelCard({super.key, this.gasRaw, this.threshold});
+
+  final double? gasRaw;
+  final double? threshold;
+
+  static const double _maxRaw = 4095;
+  static const Duration _anim = Duration(milliseconds: 600);
 
   @override
   Widget build(BuildContext context) {
+    final gas = gasRaw;
+    final limit = threshold ?? 1600;
+    final fraction = gas == null
+        ? 0.0
+        : (gas / _maxRaw).clamp(0.0, 1.0).toDouble();
+    final isAlert = gas != null && gas >= limit;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -32,18 +44,34 @@ class GasLevelCard extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Text(
-                    '1230',
-                    style: AppTextStyles.cardValue.copyWith(fontSize: 22),
-                  ),
+                  gas == null
+                      ? Text(
+                          '--',
+                          style: AppTextStyles.cardValue.copyWith(
+                            fontSize: 22,
+                            color: AppColors.text,
+                          ),
+                        )
+                      : TweenAnimationBuilder<double>(
+                          tween: Tween<double>(begin: 0, end: gas),
+                          duration: _anim,
+                          curve: Curves.easeOutCubic,
+                          builder: (context, value, _) => Text(
+                            value.round().toString(),
+                            style: AppTextStyles.cardValue.copyWith(
+                              fontSize: 22,
+                              color: isAlert
+                                  ? AppColors.critical
+                                  : AppColors.text,
+                            ),
+                          ),
+                        ),
                   Text(' / 4095', style: AppTextStyles.caption),
                 ],
               ),
             ],
           ),
           const SizedBox(height: 14),
-
-          // Gradient bar with a marker at the current value (30%)
           SizedBox(
             height: 18,
             child: Stack(
@@ -62,8 +90,11 @@ class GasLevelCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Align(
-                  alignment: const Alignment(-0.4, 0),
+                // Marker slides to the new position.
+                AnimatedAlign(
+                  alignment: Alignment(fraction * 2 - 1, 0),
+                  duration: _anim,
+                  curve: Curves.easeOutCubic,
                   child: Container(
                     width: 4,
                     height: 18,
@@ -77,12 +108,11 @@ class GasLevelCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Safe', style: AppTextStyles.caption),
-              Text('Alert at 1600', style: AppTextStyles.caption),
+              Text('Alert at ${limit.round()}', style: AppTextStyles.caption),
               Text('4095', style: AppTextStyles.caption),
             ],
           ),
